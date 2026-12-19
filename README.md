@@ -1,7 +1,7 @@
 # SmartRace Display firmware updater
 
 Web page that installs the Meissner SmartRace display firmware over USB from Chrome or Edge
-(ESP Web Tools). Users only need the link to this site's GitHub Pages address.
+(ESP Web Tools). Users only need the link: https://meissnerelectronics.github.io/smartraceconnect-UI-firmware/
 
 The update writes the program only (bootloader 0x1000, partitions 0x8000, boot_app0 0xE000,
 app 0x10000). The settings area (NVS, 0x9000) is not touched unless the user ticks

@@ -59,7 +59,7 @@
   <header>
     <div class="brand">Meissner Electronics</div>
     <h1>SmartRace Display – Firmware Update</h1>
-    <span class="version">Latest firmware: <b>v2.1</b> · December 19, 2026</span>
+    <span class="version">Latest firmware: <b>v2.2</b> · December 19, 2026</span>
     <p class="muted">Use this page when the display stops working properly after a SmartRace update, or when you're told a new version is out. It takes about 3 minutes per display, and your Wi-Fi and other settings are kept.</p>
   </header>
 
@@ -96,8 +96,8 @@
     <div class="warn small"><b>Keep "Erase device" OFF</b> to keep the display's Wi-Fi, SmartRace address, touch calibration and other settings. Only tick it if you want the display completely reset (see below).</div>
 
     <div class="install">
-      <esp-web-install-button manifest="https://shibbidydibbidy.github.io/smartraceconnect-UI-firmware/manifest.json">
-        <button slot="activate">Install firmware v2.1</button>
+      <esp-web-install-button id="installer" manifest="manifest.json">
+        <button slot="activate">Install firmware v2.2</button>
         <div slot="unsupported" class="bad">This browser can't update the display. Open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.</div>
         <div slot="not-allowed" class="bad">This page must be opened over https to update the display.</div>
       </esp-web-install-button>
@@ -106,7 +106,7 @@
 
   <section class="step">
     <h2><span class="num">5</span>Check it worked</h2>
-    <p>Unplug the display and put it back on its normal power. After the splash screen, tap the driver bar to open the <b>driver select</b> page. The line along the bottom should start with <b>v2.1</b>. The version also shows at the top right of the setup menu.</p>
+    <p>Unplug the display and put it back on its normal power. After the splash screen, tap the driver bar to open the <b>driver select</b> page. The line along the bottom should start with <b>v2.2</b>. The version also shows at the top right of the setup menu.</p>
   </section>
 
   <h2 style="margin-top:34px">If something goes wrong</h2>
@@ -150,10 +150,25 @@
   <h2 style="margin-top:34px">Version history</h2>
   <table>
     <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+    <tr><td><b>v2.2</b></td><td>Dec 19, 2026</td><td>Fix: the WINNER / LOSER screen no longer comes back after closing the race results in the SmartRace app.</td></tr>
     <tr><td><b>v2.1</b></td><td>Dec 19, 2026</td><td>Settings on the display (Wi-Fi, SmartRace server, flip screen) through "tap for setup". New touch calibration screen. Wi-Fi is checked during setup. Firmware version shown on the driver select page. Smoother drawing and better connection logging.</td></tr>
   </table>
 
   <footer>Meissner Electronics · SmartRace display firmware. Firmware is installed with <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a>.</footer>
 </main>
+<script>
+  // Find manifest.json next to this page, whatever the address looks like (with or without the
+  // trailing slash). A copy opened from the computer uses the published one.
+  (function () {
+    var btn = document.getElementById("installer");
+    if (location.protocol === "file:") {
+      btn.setAttribute("manifest", "https://meissnerelectronics.github.io/smartraceconnect-UI-firmware/manifest.json");
+      return;
+    }
+    var base = location.href.split(/[?#]/)[0];
+    if (!/\/$/.test(base) && !/\.html?$/i.test(base)) base += "/";
+    btn.setAttribute("manifest", new URL("manifest.json", base).href);
+  })();
+</script>
 </body>
 </html>
