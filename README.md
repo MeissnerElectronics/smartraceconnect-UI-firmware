@@ -10,7 +10,7 @@ app 0x10000). The settings area (NVS, 0x9000) is not touched unless the user tic
 ## Posting a new version (e.g. v2.2)
 
 1. In `UserDisplay_V2.ino` set `#define FW_VERSION "v2.2"` and `#define SPLASH_IMAGE 2`.
-2. Arduino IDE: board "ESP32 Dev Module", partition scheme **Huge APP (3MB No OTA/1MB SPIFFS)**,
+2. Arduino IDE: board "ESP32 Dev Module", partition scheme **Custom** (uses `partitions.csv` from the sketch folder; two 1.9 MB app slots for over-the-air updates), Flash Size 4MB,
    then **Sketch → Export Compiled Binary**.
 3. From `UserDisplay_V2/build/esp32.esp32.esp32/` copy into a new folder `firmware/v2.2/`:
 
@@ -27,3 +27,11 @@ app 0x10000). The settings area (NVS, 0x9000) is not touched unless the user tic
 6. Commit and push. GitHub Pages updates within a minute or two.
 
 Keep the old `firmware/vX.Y/` folders: pointing `manifest.json` back at one rolls everyone back.
+
+## Over-the-air updates (v2.3 and newer)
+
+The setup menu on the display has **Firmware update**. It reads `update.json` and `update.json.sig` from this
+site, checks the ECDSA signature against the public key built into the firmware, refuses a build number that
+is not higher than the running one, and verifies the SHA-256 of `firmware.bin` before installing. A new image
+that does not start is rolled back automatically. A release is made with `tools/make_release.py` from the
+sketch folder, which also writes `update.json`/`update.json.sig`. The signing key stays out of this repo.
