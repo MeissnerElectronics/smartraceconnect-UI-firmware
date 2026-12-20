@@ -59,7 +59,7 @@
   <header>
     <div class="brand">Meissner Electronics</div>
     <h1>SmartRace Display – Firmware Update</h1>
-    <span class="version">Latest firmware: <b>v2.4</b> · December 19, 2026</span>
+    <span class="version">Latest firmware: <b>v2.5</b> · December 19, 2026</span>
     <p class="muted">Use this page when the display stops working properly after a SmartRace update, or when you're told a new version is out. It takes about 3 minutes per display, and your Wi-Fi and other settings are kept.</p>
   </header>
 
@@ -97,7 +97,7 @@
 
     <div class="install">
       <esp-web-install-button id="installer" manifest="manifest.json">
-        <button slot="activate">Install firmware v2.4</button>
+        <button slot="activate">Install firmware v2.5</button>
         <div slot="unsupported" class="bad">This browser can't update the display. Open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.</div>
         <div slot="not-allowed" class="bad">This page must be opened over https to update the display.</div>
       </esp-web-install-button>
@@ -106,7 +106,7 @@
 
   <section class="step">
     <h2><span class="num">5</span>Check it worked</h2>
-    <p>Unplug the display and put it back on its normal power. After the splash screen, tap the driver bar to open the <b>driver select</b> page. The line along the bottom should start with <b>v2.4</b>. The version also shows at the top right of the setup menu.</p>
+    <p>Unplug the display and put it back on its normal power. After the splash screen, tap the driver bar to open the <b>driver select</b> page. The line along the bottom should start with <b>v2.5</b>. The version also shows at the top right of the setup menu.</p>
   </section>
 
   <h2 style="margin-top:34px">If something goes wrong</h2>
@@ -150,6 +150,7 @@
   <h2 style="margin-top:34px">Version history</h2>
   <table>
     <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+    <tr><td><b>v2.5</b></td><td>Dec 19, 2026</td><td>Setup menu: removed "Calibrate touch again" (touch is already calibrated each time the menu opens). The five remaining buttons are taller and easier to press.</td></tr>
     <tr><td><b>v2.4</b></td><td>Dec 19, 2026</td><td>New: <b>Firmware update</b> in the setup menu. Once a display runs v2.3 or newer, later versions install over Wi-Fi with no USB cable. Updates are digitally signed and checked before they install. This version also uses less memory for the pictures, so the new partition layout fits. Install this one over USB once; settings are kept as long as "Erase device" stays off.</td></tr>
     <tr><td><b>v2.2</b></td><td>Dec 19, 2026</td><td>Fix: the WINNER / LOSER screen no longer comes back after closing the race results in the SmartRace app.</td></tr>
     <tr><td><b>v2.1</b></td><td>Dec 19, 2026</td><td>Settings on the display (Wi-Fi, SmartRace server, flip screen) through "tap for setup". New touch calibration screen. Wi-Fi is checked during setup. Firmware version shown on the driver select page. Smoother drawing and better connection logging.</td></tr>
