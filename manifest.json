@@ -1,25 +1,25 @@
 {
   "name": "Meissner SmartRace Display",
-  "version": "2.5",
+  "version": "2.6",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "firmware/v2.5/bootloader.bin",
+          "path": "firmware/v2.6/bootloader.bin",
           "offset": 4096
         },
         {
-          "path": "firmware/v2.5/partitions.bin",
+          "path": "firmware/v2.6/partitions.bin",
           "offset": 32768
         },
         {
-          "path": "firmware/v2.5/boot_app0.bin",
+          "path": "firmware/v2.6/boot_app0.bin",
           "offset": 57344
         },
         {
-          "path": "firmware/v2.5/firmware.bin",
+          "path": "firmware/v2.6/firmware.bin",
           "offset": 65536
         }
       ]
