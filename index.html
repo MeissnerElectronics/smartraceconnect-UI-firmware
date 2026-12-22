@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartRace Display Firmware Update – Meissner Electronics</title>
+<title>SmartRace Connect User Display – Firmware Update</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
   :root {
@@ -58,47 +58,41 @@
 <main>
   <header>
     <div class="brand">Meissner Electronics</div>
-    <h1>SmartRace Display – Firmware Update</h1>
-    <span class="version">Latest firmware: <b>v2.6</b> · December 19, 2026</span>
-    <p class="muted">Use this page when the display stops working properly after a SmartRace update, or when you're told a new version is out. It takes about 3 minutes per display, and your Wi-Fi and other settings are kept.</p>
-    <p class="small">Does your display have a <b>USB-C</b> socket on the back of the screen itself? Use <a href="all-in-one.html">this page</a> instead.</p>
+    <h1>SmartRace Connect User Display – Firmware Update</h1>
+    <span class="version">Latest firmware: <b>v2.9</b> · December 21, 2026</span>
+    <p class="muted">Use this page to install or update the firmware on your SmartRace Connect user display. Your Wi-Fi and other settings are kept.</p>
   </header>
 
   <section class="step">
     <h2><span class="num">1</span>Use Chrome or Edge on a computer</h2>
     <p>The update runs right in this web page. It works in <b>Google Chrome</b> or <b>Microsoft Edge</b> on Windows, Mac, Linux or a Chromebook. Safari, Firefox, phones and tablets can't do it.</p>
-    <p>You'll also need a <b>USB data cable</b> for the display's ESP32 board. Some cables only charge; if the display never shows up in step 4, try another cable.</p>
+    <p>You'll also need a <b>USB data cable</b> for the display. Some cables only charge; if the display never shows up in step 4, try another cable.</p>
   </section>
 
   <section class="step">
     <h2><span class="num">2</span>Install the USB driver (first time only)</h2>
-    <p>The display's board uses a <b>Silicon Labs CP210x</b> USB chip. Windows 10 and 11 usually install its driver automatically. If the display doesn't appear in step 4, install it:</p>
-    <p><a class="btn secondary" href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener">Download the CP210x driver (Silicon Labs) ↗</a></p>
-    <ul class="small">
-      <li><b>Windows:</b> on the Downloads tab, get <b>CP210x Universal Windows Driver</b>. Unzip it, right-click <code>silabser.inf</code> and choose <b>Install</b>, then unplug and replug the display.</li>
-      <li><b>Mac:</b> get <b>CP210x VCP Mac OSX Driver</b> and run the installer. If macOS blocks it, allow it in <b>System Settings → Privacy &amp; Security</b>, then restart.</li>
-      <li><b>Linux / Chromebook:</b> nothing to install.</li>
-    </ul>
+    <p>The display's board uses a <b>WCH CH340C</b> USB chip. Windows 10 and 11 usually install its driver automatically. If the display doesn't appear in step 4, install it:</p>
+    <p><a class="btn secondary" href="https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all" target="_blank" rel="noopener">CH340 driver download and instructions (SparkFun) ↗</a></p>
   </section>
 
   <section class="step">
     <h2><span class="num">3</span>Plug the display into the computer</h2>
-    <p>Connect the USB cable to the ESP32 board on the back of the display. The display can stay in its case; it powers up from the USB cable.</p>
+    <p>Connect the USB cable to the USB-C socket on the board. The display can stay in its case; it powers up from the USB cable.</p>
   </section>
 
   <section class="step">
     <h2><span class="num">4</span>Install the update</h2>
     <ol>
       <li>Click <b>Install firmware</b> below.</li>
-      <li>In the list that pops up, pick the entry named <b>CP210x USB to UART Bridge</b> (on Windows it ends in a COM number), then <b>Connect</b>.</li>
+      <li>In the list that pops up, pick the entry named <b>USB-SERIAL CH340</b> or <b>USB Serial</b> (on Windows it ends in a COM number), then <b>Connect</b>.</li>
       <li>When it asks <i>"Erase device?"</i>, <b>leave Erase OFF</b> and continue. Then confirm with <b>Install</b>.</li>
       <li>Wait until it says <b>Installation complete</b>, about 2–3 minutes. Don't unplug the display or close this page while it's working.</li>
     </ol>
     <div class="warn small"><b>Keep "Erase device" OFF</b> to keep the display's Wi-Fi, SmartRace address, touch calibration and other settings. Only tick it if you want the display completely reset (see below).</div>
 
     <div class="install">
-      <esp-web-install-button id="installer" manifest="manifest.json">
-        <button slot="activate">Install firmware v2.6</button>
+      <esp-web-install-button id="installer" manifest="manifest-e32r40t.json">
+        <button slot="activate">Install firmware v2.9</button>
         <div slot="unsupported" class="bad">This browser can't update the display. Open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.</div>
         <div slot="not-allowed" class="bad">This page must be opened over https to update the display.</div>
       </esp-web-install-button>
@@ -107,7 +101,7 @@
 
   <section class="step">
     <h2><span class="num">5</span>Check it worked</h2>
-    <p>Unplug the display and put it back on its normal power. After the splash screen, tap the driver bar to open the <b>driver select</b> page. The line along the bottom should start with <b>v2.6</b>. The version also shows at the top right of the setup menu.</p>
+    <p>Unplug the display and put it back on its normal power. After the splash screen, tap the driver bar to open the <b>driver select</b> page. The line along the bottom should start with <b>v2.9</b>. The version also shows at the top right of the setup menu.</p>
   </section>
 
   <h2 style="margin-top:34px">If something goes wrong</h2>
@@ -124,7 +118,7 @@
 
   <details>
     <summary>"Failed to connect" or it hangs at "Connecting…"</summary>
-    <p>Hold down the <kbd>BOOT</kbd> button on the ESP32 board (next to the USB socket; on some boards it's labelled <kbd>IO0</kbd>), click <b>Install firmware</b> again, and let go once the progress bar starts moving.</p>
+    <p>Hold down the <kbd>BOOT</kbd> button on the back of the board, click <b>Install firmware</b> again, and let go once the progress bar starts moving.</p>
   </details>
 
   <details>
@@ -151,27 +145,25 @@
   <h2 style="margin-top:34px">Version history</h2>
   <table>
     <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
-    <tr><td><b>v2.6</b></td><td>Dec 20, 2026</td><td>Fix: the WINNER / LOSER screen now closes by itself when the event is ended in the SmartRace app.</td></tr>
-    <tr><td><b>v2.5</b></td><td>Dec 19, 2026</td><td>Setup menu: removed "Calibrate touch again" (touch is already calibrated each time the menu opens). The five remaining buttons are taller and easier to press.</td></tr>
-    <tr><td><b>v2.4</b></td><td>Dec 19, 2026</td><td>New: <b>Firmware update</b> in the setup menu. Once a display runs v2.3 or newer, later versions install over Wi-Fi with no USB cable. Updates are digitally signed and checked before they install. This version also uses less memory for the pictures, so the new partition layout fits. Install this one over USB once; settings are kept as long as "Erase device" stays off.</td></tr>
-    <tr><td><b>v2.2</b></td><td>Dec 19, 2026</td><td>Fix: the WINNER / LOSER screen no longer comes back after closing the race results in the SmartRace app.</td></tr>
-    <tr><td><b>v2.1</b></td><td>Dec 19, 2026</td><td>Settings on the display (Wi-Fi, SmartRace server, flip screen) through "tap for setup". New touch calibration screen. Wi-Fi is checked during setup. Firmware version shown on the driver select page. Smoother drawing and better connection logging.</td></tr>
+    <tr><td><b>v2.9</b></td><td>Dec 21, 2026</td><td>New: STOP button support, so a player can stop the race. When a newer version is out, an Update button appears on the start screen and installs it without touch calibration first.</td></tr>
+    <tr><td><b>v2.7</b></td><td>Dec 21, 2026</td><td>First release.</td></tr>
+    <!-- history -->
   </table>
 
   <footer>Meissner Electronics · SmartRace display firmware. Firmware is installed with <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a>.</footer>
 </main>
 <script>
-  // Find manifest.json next to this page, whatever the address looks like (with or without the
+  // Find manifest-e32r40t.json next to this page, whatever the address looks like (with or without the
   // trailing slash). A copy opened from the computer uses the published one.
   (function () {
     var btn = document.getElementById("installer");
     if (location.protocol === "file:") {
-      btn.setAttribute("manifest", "https://meissnerelectronics.github.io/smartraceconnect-UI-firmware/manifest.json");
+      btn.setAttribute("manifest", "https://meissnerelectronics.github.io/smartraceconnect-UI-firmware/manifest-e32r40t.json");
       return;
     }
     var base = location.href.split(/[?#]/)[0];
     if (!/\/$/.test(base) && !/\.html?$/i.test(base)) base += "/";
-    btn.setAttribute("manifest", new URL("manifest.json", base).href);
+    btn.setAttribute("manifest", new URL("manifest-e32r40t.json", base).href);
   })();
 </script>
 </body>

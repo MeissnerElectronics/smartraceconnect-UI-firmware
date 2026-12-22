@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartRace Display (carrier PCB) – Firmware Update</title>
+<meta name="robots" content="noindex">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #0e0e0f; --panel: #1c1d1f; --frame: #26282a; --line: #3a3c40;
+    --text: #e6e6e6; --dim: #a9abae; --faint: #6c6e72;
+    --green: #64a034; --green-hi: #78bc40; --yellow: #f2e600; --cyan: #34c6f2; --red: #eb5f4b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { border-bottom: 1px solid var(--frame); padding-bottom: 20px; margin-bottom: 28px; }
+  .brand { color: var(--yellow); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+  h1 { margin: 6px 0 8px; font-size: 30px; line-height: 1.2; }
+  .version { display: inline-block; background: var(--frame); border: 1px solid var(--line); border-radius: 6px;
+             padding: 3px 10px; font-size: 14px; color: var(--dim); }
+  .version b { color: var(--green-hi); }
+  h2 { font-size: 20px; margin: 0 0 10px; }
+  .step { background: var(--panel); border: 1px solid var(--frame); border-radius: 10px; padding: 18px 20px; margin: 14px 0; }
+  .step h2 { display: flex; align-items: center; gap: 12px; }
+  .num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff;
+         display: grid; place-items: center; font-size: 16px; font-weight: 700; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: var(--cyan); }
+  .muted { color: var(--dim); }
+  .small { font-size: 14px; }
+  .warn { border-left: 4px solid var(--yellow); background: #1f1d0e; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+  .bad { border-left: 4px solid var(--red); background: #221311; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+  kbd { background: var(--frame); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+        padding: 1px 6px; font-size: 14px; font-family: inherit; }
+  .install { margin: 16px 0 6px; }
+  .install button, .btn {
+    font: inherit; font-weight: 700; font-size: 18px; color: #fff; background: var(--green);
+    border: 0; border-radius: 8px; padding: 14px 28px; cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .install button:hover, .btn:hover { background: var(--green-hi); }
+  .btn.secondary { background: var(--frame); border: 1px solid var(--line); font-size: 16px; padding: 10px 18px; }
+  .btn.secondary:hover { background: #33363a; }
+  details { background: var(--panel); border: 1px solid var(--frame); border-radius: 10px; padding: 12px 20px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--frame); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; }
+  footer { margin-top: 36px; color: var(--faint); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Meissner Electronics</div>
+    <h1>SmartRace Display (carrier PCB) – Firmware Update</h1>
+    <span class="version">Latest firmware: <b>v2.6</b> · December 19, 2026</span>
+    <p class="muted">Use this page when the display stops working properly after a SmartRace update, or when you're told a new version is out. It takes about 3 minutes per display, and your Wi-Fi and other settings are kept.</p>
+  </header>
+
+  <section class="step">
+    <h2><span class="num">1</span>Use Chrome or Edge on a computer</h2>
+    <p>The update runs right in this web page. It works in <b>Google Chrome</b> or <b>Microsoft Edge</b> on Windows, Mac, Linux or a Chromebook. Safari, Firefox, phones and tablets can't do it.</p>
+    <p>You'll also need a <b>USB data cable</b> for the display's ESP32 board. Some cables only charge; if the display never shows up in step 4, try another cable.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>Install the USB driver (first time only)</h2>
+    <p>The display's board uses a <b>Silicon Labs CP210x</b> USB chip. Windows 10 and 11 usually install its driver automatically. If the display doesn't appear in step 4, install it:</p>
+    <p><a class="btn secondary" href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener">Download the CP210x driver (Silicon Labs) ↗</a></p>
+    <ul class="small">
+      <li><b>Windows:</b> on the Downloads tab, get <b>CP210x Universal Windows Driver</b>. Unzip it, right-click <code>silabser.inf</code> and choose <b>Install</b>, then unplug and replug the display.</li>
+      <li><b>Mac:</b> get <b>CP210x VCP Mac OSX Driver</b> and run the installer. If macOS blocks it, allow it in <b>System Settings → Privacy &amp; Security</b>, then restart.</li>
+      <li><b>Linux / Chromebook:</b> nothing to install.</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>Plug the display into the computer</h2>
+    <p>Connect the USB cable to the ESP32 board on the back of the display. The display can stay in its case; it powers up from the USB cable.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">4</span>Install the update</h2>
+    <ol>
+      <li>Click <b>Install firmware</b> below.</li>
+      <li>In the list that pops up, pick the entry named <b>CP210x USB to UART Bridge</b> (on Windows it ends in a COM number), then <b>Connect</b>.</li>
+      <li>When it asks <i>"Erase device?"</i>, <b>leave Erase OFF</b> and continue. Then confirm with <b>Install</b>.</li>
+      <li>Wait until it says <b>Installation complete</b>, about 2–3 minutes. Don't unplug the display or close this page while it's working.</li>
+    </ol>
+    <div class="warn small"><b>Keep "Erase device" OFF</b> to keep the display's Wi-Fi, SmartRace address, touch calibration and other settings. Only tick it if you want the display completely reset (see below).</div>
+
+    <div class="install">
+      <esp-web-install-button id="installer" manifest="manifest.json">
+        <button slot="activate">Install firmware v2.6</button>
+        <div slot="unsupported" class="bad">This browser can't update the display. Open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.</div>
+        <div slot="not-allowed" class="bad">This page must be opened over https to update the display.</div>
+      </esp-web-install-button>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">5</span>Check it worked</h2>
+    <p>Unplug the display and put it back on its normal power. After the splash screen, tap the driver bar to open the <b>driver select</b> page. The line along the bottom should start with <b>v2.6</b>. The version also shows at the top right of the setup menu.</p>
+  </section>
+
+  <h2 style="margin-top:34px">If something goes wrong</h2>
+
+  <details>
+    <summary>The display isn't in the list in step 4</summary>
+    <ul>
+      <li>Install the USB driver from step 2, then unplug and replug the display.</li>
+      <li>Try a different USB cable: charge-only cables are common and don't carry data.</li>
+      <li>Try another USB port, plugged straight into the computer rather than a hub.</li>
+      <li>Close the Arduino IDE or any other program that might be using the port.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>"Failed to connect" or it hangs at "Connecting…"</summary>
+    <p>Hold down the <kbd>BOOT</kbd> button on the ESP32 board (next to the USB socket; on some boards it's labelled <kbd>IO0</kbd>), click <b>Install firmware</b> again, and let go once the progress bar starts moving.</p>
+  </details>
+
+  <details>
+    <summary>The update stopped part way or the display stays black</summary>
+    <p>Nothing is harmed. Start again from step 4; the board can always be re-installed over USB. If it still won't start, run the install once more with <b>Erase device ON</b>, which gives the display a completely clean start.</p>
+  </details>
+
+  <details>
+    <summary>Starting fresh ("Erase device" ON)</summary>
+    <p>Erasing clears everything stored on the display. When it restarts it walks you through setup again:</p>
+    <ol>
+      <li>Touch calibration: touch the center of each green target.</li>
+      <li>Wi-Fi network name (the Scan button lists nearby networks) and password. The display checks it can connect before going on.</li>
+      <li>SmartRace server IP address and port. They're shown in the SmartRace app on the iPad under the Connect settings; the port is usually <b>49297</b>.</li>
+    </ol>
+    <p>Speed and brake values and the selected driver also go back to their defaults.</p>
+  </details>
+
+  <details>
+    <summary>Changing settings later without updating</summary>
+    <p>Power the display on and tap <b>tap for setup</b> on the splash screen. After touch calibration, the setup menu lets you change Wi-Fi, the SmartRace server, or flip the screen upside down.</p>
+  </details>
+
+  <h2 style="margin-top:34px">Version history</h2>
+  <table>
+    <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+    <tr><td><b>v2.6</b></td><td>Dec 20, 2026</td><td>Fix: the WINNER / LOSER screen now closes by itself when the event is ended in the SmartRace app.</td></tr>
+    <tr><td><b>v2.5</b></td><td>Dec 19, 2026</td><td>Setup menu: removed "Calibrate touch again" (touch is already calibrated each time the menu opens). The five remaining buttons are taller and easier to press.</td></tr>
+    <tr><td><b>v2.4</b></td><td>Dec 19, 2026</td><td>New: <b>Firmware update</b> in the setup menu. Once a display runs v2.3 or newer, later versions install over Wi-Fi with no USB cable. Updates are digitally signed and checked before they install. This version also uses less memory for the pictures, so the new partition layout fits. Install this one over USB once; settings are kept as long as "Erase device" stays off.</td></tr>
+    <tr><td><b>v2.2</b></td><td>Dec 19, 2026</td><td>Fix: the WINNER / LOSER screen no longer comes back after closing the race results in the SmartRace app.</td></tr>
+    <tr><td><b>v2.1</b></td><td>Dec 19, 2026</td><td>Settings on the display (Wi-Fi, SmartRace server, flip screen) through "tap for setup". New touch calibration screen. Wi-Fi is checked during setup. Firmware version shown on the driver select page. Smoother drawing and better connection logging.</td></tr>
+  </table>
+
+  <footer>Meissner Electronics · SmartRace display firmware. Firmware is installed with <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a>.</footer>
+</main>
+<script>
+  // Find manifest.json next to this page, whatever the address looks like (with or without the
+  // trailing slash). A copy opened from the computer uses the published one.
+  (function () {
+    var btn = document.getElementById("installer");
+    if (location.protocol === "file:") {
+      btn.setAttribute("manifest", "https://meissnerelectronics.github.io/smartraceconnect-UI-firmware/manifest.json");
+      return;
+    }
+    var base = location.href.split(/[?#]/)[0];
+    if (!/\/$/.test(base) && !/\.html?$/i.test(base)) base += "/";
+    btn.setAttribute("manifest", new URL("manifest.json", base).href);
+  })();
+</script>
+</body>
+</html>
