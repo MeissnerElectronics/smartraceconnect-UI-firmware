@@ -7,6 +7,16 @@ The update writes the program only (bootloader 0x1000, partitions 0x8000, boot_a
 app 0x10000). The settings area (NVS, 0x9000) is not touched unless the user ticks
 "Erase device", so Wi-Fi, server, calibration, flip and speed/brake survive an update.
 
+## Two boards
+
+| Board | Install page | USB manifest | Signed update file | Files |
+|---|---|---|---|---|
+| ESP32 DevKit on the carrier PCB (`pcb`) | `index.html` | `manifest.json` | `update.json` | `firmware/vX.Y/` |
+| Hosyond / LCDWIKI all-in-one E32R40T (`e32r40t`) | `all-in-one.html` | `manifest-e32r40t.json` | `update-e32r40t.json` | `firmware/vX.Y-e32r40t/` |
+
+Both are built from the same sketch. Release each with `make_release.py --board pcb` or `--board e32r40t`.
+A display refuses an update signed for the other board.
+
 ## Posting a new version
 
 The sketch lives outside this repo (`UserDisplay_V2_OTA/` on the build PC, with `PROJECT NOTES.md` and

@@ -1,0 +1,28 @@
+{
+  "name": "Meissner SmartRace All-in-One Display",
+  "version": "2.7",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "firmware/v2.7-e32r40t/bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "path": "firmware/v2.7-e32r40t/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "firmware/v2.7-e32r40t/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "firmware/v2.7-e32r40t/firmware.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}
