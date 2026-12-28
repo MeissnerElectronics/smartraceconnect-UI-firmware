@@ -1,0 +1,28 @@
+{
+  "name": "SmartRace Connect User Display 4.3\"",
+  "version": "3.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware/v3.0-es3c43p/bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "firmware/v3.0-es3c43p/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "firmware/v3.0-es3c43p/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "firmware/v3.0-es3c43p/firmware.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

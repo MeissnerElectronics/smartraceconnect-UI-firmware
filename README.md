@@ -7,14 +7,16 @@ The update writes the program only (bootloader 0x1000, partitions 0x8000, boot_a
 app 0x10000). The settings area (NVS, 0x9000) is not touched unless the user ticks
 "Erase device", so Wi-Fi, server, calibration, flip and speed/brake survive an update.
 
-## Two boards
+## Boards
 
 | Board | Install page | USB manifest | Signed update file | Files |
 |---|---|---|---|---|
 | ESP32 DevKit on the carrier PCB (`pcb`), development only | `carrier-pcb.html` | `manifest.json` | `update.json` | `firmware/vX.Y/` |
 | Hosyond / LCDWIKI E32R40T (`e32r40t`), current product | `index.html` | `manifest-e32r40t.json` | `update-e32r40t.json` | `firmware/vX.Y-e32r40t/` |
+| Hosyond / LCDWIKI ES3C43P 4.3" 800x480 ESP32-S3 (`es3c43p`), own sketch `UserDisplay_V3_800/` | `display-43.html` | `manifest-es3c43p.json` | `update-es3c43p.json` | `firmware/vX.Y-es3c43p/` |
 
-Both are built from the same sketch. Release each with `make_release.py --board pcb` or `--board e32r40t`.
+The first two are built from the same sketch; the 4.3" display has its own sketch and its own `make_release.py`
+(bootloader at 0x0, 16 MB flash, two 6 MB program slots). Release the first two with `make_release.py --board pcb` or `--board e32r40t`.
 A display refuses an update signed for the other board.
 
 ## Posting a new version
